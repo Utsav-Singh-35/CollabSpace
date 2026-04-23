@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; width: 100%; }
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f0f0f5;
+  color: #1c1c1e;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hide Quill's built-in toolbar ── */
+.ql-toolbar.ql-snow { display: none !important; }
+
+/* ── Quill container ── */
+.ql-container.ql-snow {
+  border: none !important;
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  color: #1c1c1e;
+  height: auto;
+}
+
+/* Padding on .ql-editor so placeholder ::before aligns with cursor */
+.page-editor-mount .ql-editor {
+  padding: 48px 72px 100px !important;
+  min-height: unset !important;
+  height: auto !important;
+  color: #1c1c1e;
+  line-height: 1.85;
+  outline: none !important;
+  caret-color: #CC7722;
+  box-sizing: border-box;
+}
+
+.page-editor-mount .ql-container {
+  min-height: 1123px;
+  display: block !important;
+}
+
+.page-editor-mount .ql-editor.ql-blank::before {
+  color: #c7c7cc;
+  font-style: normal !important;
+  pointer-events: none;
+}
+
+/* Mobile: tighter page padding */
+@media (max-width: 640px) {
+  .page-editor-mount .ql-editor {
+    padding: 24px 20px 60px !important;
+  }
+  .page-editor-mount .ql-container {
+    min-height: 400px;
+  }
+}
+
+/* Typography */
+.ql-editor h1 { font-size: 2rem; font-weight: 800; color: #1c1c1e; line-height: 1.25; margin-bottom: .75rem; letter-spacing: -.5px; }
+.ql-editor h2 { font-size: 1.5rem; font-weight: 700; color: #1c1c1e; line-height: 1.3; margin-bottom: .6rem; letter-spacing: -.3px; }
+.ql-editor h3 { font-size: 1.2rem; font-weight: 600; color: #1c1c1e; line-height: 1.4; margin-bottom: .5rem; }
+.ql-editor p  { margin-bottom: .6rem; }
+.ql-editor strong { font-weight: 700; }
+.ql-editor em     { font-style: italic; }
+.ql-editor u      { text-decoration: underline; text-underline-offset: 2px; }
+.ql-editor ol, .ql-editor ul { padding-left: 1.75rem; margin-bottom: .6rem; }
+.ql-editor li { margin-bottom: .25rem; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #aeaeb2; }
